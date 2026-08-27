@@ -1,0 +1,50 @@
+<h1>Race Pace</h1>
+
+<!-- sessionKey is briefly null while ngOnInit redirects a param-less visit
+     to a resumed/last-viewed session (or to the picker) — this whole block
+     only makes sense once we actually have one, so it stays hidden rather
+     than flashing "Session key: null" for a tick. -->
+<ng-container *ngIf="sessionKey !== null">
+  <p class="session-header" *ngIf="sessionInfo; else sessionFallback">
+    {{ sessionInfo.session_name }} — {{ sessionInfo.session_type }} —
+    {{ sessionInfo.circuit_short_name }}, {{ sessionInfo.country_name }} —
+    {{ sessionInfo.date_start | date: 'd MMM y' }}
+  </p>
+  <ng-template #sessionFallback>
+    <p class="meta">Session key: {{ sessionKey }}</p>
+  </ng-template>
+</ng-container>
+
+<div class="state" *ngIf="loading">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>Loading race pace…</span>
+</div>
+
+<div class="state state-error" *ngIf="error">
+  <p>{{ error }}</p>
+</div>
+
+<table *ngIf="!loading && !error && standings.length > 0">
+  <thead>
+    <tr>
+      <th>Driver #</th>
+      <th>Avg Lap Time</th>
+      <th>Fastest Lap</th>
+      <th>Total Laps</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of standings; let i = index" [class.is-lead]="i === 0">
+      <td class="num">{{ row.driver_number }}</td>
+      <td class="num">{{ row.avg_lap_time }}</td>
+      <td class="num">{{ row.fastest_lap }}</td>
+      <td class="num">{{ row.total_laps }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="state state-empty" *ngIf="!loading && !error && standings.length === 0">
+  <p>No lap data ingested yet for this session.</p>
+  <p class="meta">Run this on the backend to load it:</p>
+  <code>npm run ingest -- {{ sessionKey }}</code>
+</div>

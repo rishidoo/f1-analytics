@@ -1,0 +1,63 @@
+<header class="app-header">
+  <a routerLink="/" class="brand" aria-label="F1 Analytics home">
+    <span class="brand-mark">F1</span>
+    <span class="brand-name">Analytics</span>
+  </a>
+
+  <nav class="nav-links" *ngIf="authService.isLoggedIn()">
+    <a routerLink="/browse" routerLinkActive="active">Browse Races</a>
+    <a routerLink="/drivers" routerLinkActive="active">Driver Reference</a>
+    <a routerLink="/standings" routerLinkActive="active">Race Pace</a>
+    <a routerLink="/championship" routerLinkActive="active">Championship</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button
+      type="button"
+      class="btn-ghost theme-toggle"
+      (click)="themeService.toggle()"
+      [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+    >
+      <svg
+        *ngIf="themeService.theme() === 'dark'"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+      >
+        <circle cx="12" cy="12" r="4.5" />
+        <path
+          d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6"
+        />
+      </svg>
+      <svg
+        *ngIf="themeService.theme() === 'light'"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z" />
+      </svg>
+    </button>
+
+    <ng-container *ngIf="authService.isLoggedIn(); else loggedOut">
+      <button type="button" class="btn-ghost" (click)="logout()">Logout</button>
+    </ng-container>
+    <ng-template #loggedOut>
+      <a routerLink="/login" routerLinkActive="active" class="nav-auth-link">Login</a>
+      <a routerLink="/register" routerLinkActive="active" class="nav-auth-link">Register</a>
+    </ng-template>
+  </div>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

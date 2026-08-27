@@ -1,0 +1,34 @@
+<h1>Browse Races</h1>
+<p class="meta">Pick a season, then a session, to see its race pace.</p>
+
+<label class="field-inline">
+  Year
+  <select [(ngModel)]="selectedYear" (ngModelChange)="onYearChange()">
+    <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+  </select>
+</label>
+
+<div class="state" *ngIf="loading">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>Loading sessions…</span>
+</div>
+
+<div class="state state-error" *ngIf="error">
+  <p>{{ error }}</p>
+</div>
+
+<ul class="session-list" *ngIf="!loading && !error && sessions.length > 0">
+  <li *ngFor="let session of sessions">
+    <button type="button" class="session-item" (click)="selectSession(session)">
+      <span class="session-name">{{ session.circuit_short_name }}, {{ session.country_name }}</span>
+      <span class="session-meta">
+        <span class="session-type">{{ session.session_type }}</span>
+        <span class="session-date">{{ session.date_start | date: 'd MMM y' }}</span>
+      </span>
+    </button>
+  </li>
+</ul>
+
+<div class="state state-empty" *ngIf="!loading && !error && sessions.length === 0">
+  <p>No sessions found for {{ selectedYear }}.</p>
+</div>

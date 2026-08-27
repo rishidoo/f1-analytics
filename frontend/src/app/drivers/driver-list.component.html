@@ -1,0 +1,34 @@
+<h1>Driver Reference</h1>
+<p class="meta">Flat roster from ingested sessions.</p>
+
+<div class="state" *ngIf="loading">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>Loading drivers…</span>
+</div>
+
+<div class="state state-error" *ngIf="error">
+  <p>{{ error }}</p>
+</div>
+
+<table *ngIf="!loading && !error">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Team</th>
+      <th>Nationality</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let driver of drivers">
+      <td class="num">{{ driver.permanentNumber ?? '—' }}</td>
+      <td>{{ driver.fullName }}</td>
+      <td>{{ driver.currentTeam ?? '—' }}</td>
+      <td>{{ driver.nationality ?? '—' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="state state-empty" *ngIf="!loading && !error && drivers.length === 0">
+  <p>No drivers found.</p>
+</div>

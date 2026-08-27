@@ -1,0 +1,12 @@
+.session-header {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+}
+
+/* All four columns are numeric on this table — align them all right, like a
+   real timing screen, rather than left-hanging text. */
+th,
+td {
+  text-align: right;
+}

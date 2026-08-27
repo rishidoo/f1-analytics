@@ -1,0 +1,94 @@
+<h1>Championship Standings</h1>
+<p class="meta">
+  Season-long points standings — not to be confused with
+  <a routerLink="/standings">Race Pace</a>, which ranks lap times for one
+  session.
+</p>
+
+<label class="field-inline">
+  Season
+  <select [(ngModel)]="selectedYear" (ngModelChange)="onYearChange()">
+    <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+  </select>
+</label>
+
+<div class="tabs">
+  <button
+    type="button"
+    [class.active]="activeTab === 'drivers'"
+    (click)="setTab('drivers')"
+  >
+    Driver Standings
+  </button>
+  <button
+    type="button"
+    [class.active]="activeTab === 'constructors'"
+    (click)="setTab('constructors')"
+  >
+    Constructor Standings
+  </button>
+</div>
+
+<div class="state" *ngIf="loading">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>Loading standings…</span>
+</div>
+
+<div class="state state-error" *ngIf="error">
+  <p>{{ error }}</p>
+</div>
+
+<table *ngIf="!loading && !error && activeTab === 'drivers' && driverStandings.length > 0">
+  <thead>
+    <tr>
+      <th>Pos</th>
+      <th>Driver</th>
+      <th>Constructor</th>
+      <th>Points</th>
+      <th>Wins</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of driverStandings; let i = index" [class.is-lead]="i === 0">
+      <td class="num">{{ row.position }}</td>
+      <td>
+        {{ row.driverName }}
+        <span class="code" *ngIf="row.driverCode">{{ row.driverCode }}</span>
+      </td>
+      <td>{{ row.constructorName }}</td>
+      <td class="num">{{ row.points }}</td>
+      <td class="num">{{ row.wins }}</td>
+    </tr>
+  </tbody>
+</table>
+<div
+  class="state state-empty"
+  *ngIf="!loading && !error && activeTab === 'drivers' && driverStandings.length === 0"
+>
+  <p>No driver standings found for {{ selectedYear }}.</p>
+</div>
+
+<table *ngIf="!loading && !error && activeTab === 'constructors' && constructorStandings.length > 0">
+  <thead>
+    <tr>
+      <th>Pos</th>
+      <th>Team</th>
+      <th>Points</th>
+      <th>Wins</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of constructorStandings; let i = index" [class.is-lead]="i === 0">
+      <td class="num">{{ row.position }}</td>
+      <td>{{ row.constructorName }}</td>
+      <td class="num">{{ row.points }}</td>
+      <td class="num">{{ row.wins }}</td>
+    </tr>
+  </tbody>
+</table>
+<div
+  class="state state-empty"
+  *ngIf="!loading && !error && activeTab === 'constructors' && constructorStandings.length === 0"
+>
+  <p>No constructor standings found for {{ selectedYear }}.</p>
+</div>

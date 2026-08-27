@@ -1,0 +1,7 @@
+/* Base table look (borders, header style, hover, spacing) comes from the
+   global stylesheet — this file only handles this page's column layout. */
+th:first-child,
+td:first-child {
+  width: 3rem;
+  text-align: right;
+}

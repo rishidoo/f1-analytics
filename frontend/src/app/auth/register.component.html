@@ -1,0 +1,38 @@
+<div class="auth-card">
+  <h1>Register</h1>
+
+  <form (ngSubmit)="onSubmit()">
+    <label>
+      Email
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        autocomplete="username"
+      />
+    </label>
+
+    <label>
+      Password
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        minlength="8"
+        autocomplete="new-password"
+      />
+    </label>
+
+    <div class="state state-error" *ngIf="error">
+      <p>{{ error }}</p>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Registering…' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="meta">Already have an account? <a routerLink="/login">Log in</a></p>
+</div>
